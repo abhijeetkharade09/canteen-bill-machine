@@ -1,6 +1,5 @@
-# Smart Canteen Billing & Food Management System
-
-A fully responsive web-based Point of Sale (POS) application for canteen management.
+# Smart Canteen Bill Machine
+A fully responsive web-based application for canteen management.
 
 ## Features
 
@@ -22,4 +21,5 @@ A fully responsive web-based Point of Sale (POS) application for canteen managem
 - Delete items
 - Data storage in LocalStorage
 
-## File Structure
+### Password For Admin
+- Password: abhi@2004
