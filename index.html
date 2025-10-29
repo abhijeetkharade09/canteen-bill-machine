@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Canteen Billing System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1>Smart Canteen</h1>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn btn-primary" id="userViewBtn">
+                        <i class="fas fa-user"></i> Customer View
+                    </button>
+                    <button class="btn btn-secondary" id="adminViewBtn">
+                        <i class="fas fa-cog"></i> Admin Panel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- User View -->
+        <div id="userView">
+            <div class="main-content">
+                <!-- Menu Section -->
+                <div class="menu-section">
+                    <!-- Categories -->
+                    <div class="categories">
+                        <button class="category-btn active" data-category="all">All Items</button>
+                        <button class="category-btn" data-category="hot">Hot Meals</button>
+                        <button class="category-btn" data-category="snacks">Snacks</button>
+                        <button class="category-btn" data-category="south">South Indian</button>
+                        <button class="category-btn" data-category="beverages">Beverages</button>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search for food items...">
+                    </div>
+
+                    <!-- Menu Items Grid -->
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- Menu items will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Cart Section -->
+                <div class="cart-container">
+                    <div class="cart-header">
+                        <div class="cart-title">Your Order</div>
+                        <div class="item-count">Items: <span id="itemCount">0</span></div>
+                    </div>
+
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be dynamically added here -->
+                        <div class="empty-cart">Your cart is empty</div>
+                    </div>
+
+                    <div class="bill-summary">
+                        <div class="bill-row">
+                            <span>Subtotal:</span>
+                            <span>₹<span id="subtotal">0.00</span></span>
+                        </div>
+                        <div class="bill-row">
+                            <span>Discount (5%):</span>
+                            <span>₹<span id="discount">0.00</span></span>
+                        </div>
+                        <div class="bill-row">
+                            <span>GST (12%):</span>
+                            <span>₹<span id="gst">0.00</span></span>
+                        </div>
+                        <div class="bill-row bill-total">
+                            <span>Grand Total:</span>
+                            <span>₹<span id="grandTotal">0.00</span></span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="checkoutBtn">
+                            <i class="fas fa-credit-card"></i> Checkout
+                        </button>
+                        <button class="btn btn-danger" id="clearCartBtn">
+                            <i class="fas fa-trash"></i> Clear Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Last Bill Summary -->
+            <div class="last-bill" id="lastBillSection" style="display: none;">
+                <div class="last-bill-header">
+                    <h2>Last Bill Summary</h2>
+                    <span id="lastBillDate"></span>
+                </div>
+                <div id="lastBillContent">
+                    <!-- Last bill content will be displayed here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <div class="admin-title">Admin Dashboard</div>
+                <button class="btn btn-primary" id="backToUserBtn">
+                    <i class="fas fa-arrow-left"></i> Back to User View
+                </button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="manage">Manage Menu</button>
+                <button class="tab-btn" data-tab="add">Add New Item</button>
+            </div>
+
+            <!-- Manage Menu Tab -->
+            <div class="tab-content" id="manageTab">
+                <div class="menu-list" id="adminMenuList">
+                    <!-- Admin menu items will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Add Item Tab -->
+            <div class="tab-content" id="addTab" style="display: none;">
+                <form id="addItemForm">
+                    <div class="form-group">
+                        <label class="form-label" for="itemName">Item Name</label>
+                        <input type="text" class="form-input" id="itemName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="itemPrice">Price (₹)</label>
+                        <input type="number" class="form-input" id="itemPrice" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="itemCategory">Category</label>
+                        <select class="form-input" id="itemCategory" required>
+                            <option value="hot">Hot Meals</option>
+                            <option value="snacks">Snacks</option>
+                            <option value="south">South Indian</option>
+                            <option value="beverages">Beverages</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="itemImage">Image URL (Optional)</label>
+                        <input type="text" class="form-input" id="itemImage" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <button type="submit" class="btn btn-secondary">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<!-- Login Screen -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-container">
+        <!-- Close Button -->
+        <button class="login-close-btn" id="loginCloseBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <h2 class="login-title">Admin Login</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label class="form-label" for="adminPassword">Password</label>
+                <input type="password" class="form-input" id="adminPassword" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-lock"></i> Login
+            </button>
+        </form>
+        <!-- <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+            Default password: <strong>abhi@2004</strong>
+        </p> -->
+    </div>
+</div>
+
+    <!-- Receipt Modal -->
+    <div class="receipt-modal" id="receiptModal">
+        <div class="receipt-container">
+            <div class="receipt-header">
+                <div class="receipt-title">Smart Canteen</div>
+                <div>Bill No: <span id="receiptBillNo">001</span></div>
+                <div id="receiptDate"></div>
+            </div>
+            <div class="receipt-details" id="receiptItems">
+                <!-- Receipt items will be dynamically added here -->
+            </div>
+            <div class="bill-summary">
+                <div class="receipt-item">
+                    <span>Subtotal:</span>
+                    <span>₹<span id="receiptSubtotal">0.00</span></span>
+                </div>
+                <div class="receipt-item">
+                    <span>Discount (5%):</span>
+                    <span>₹<span id="receiptDiscount">0.00</span></span>
+                </div>
+                <div class="receipt-item">
+                    <span>GST (12%):</span>
+                    <span>₹<span id="receiptGst">0.00</span></span>
+                </div>
+                <div class="receipt-item receipt-total">
+                    <span>Grand Total:</span>
+                    <span>₹<span id="receiptGrandTotal">0.00</span></span>
+                </div>
+            </div>
+            <div class="action-buttons" style="margin-top: 20px;">
+                <button class="btn btn-primary" id="printReceiptBtn">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+                <button class="btn btn-secondary" id="closeReceiptBtn">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
